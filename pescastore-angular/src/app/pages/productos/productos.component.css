@@ -1,0 +1,35 @@
+section {
+  padding-bottom: 40px;
+}
+
+.card {
+  overflow: hidden;
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+  background-color: #e5e5e5;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-weight: bold;
+}
+
+.card-text {
+  min-height: 50px;
+}
+
+.fw-bold {
+  margin-top: auto;
+  font-size: 18px;
+}
+
+.btn {
+  width: 100%;
+}

@@ -1,0 +1,47 @@
+<div class="container mt-5">
+
+  <h1 class="text-center mb-4">Carrito de Compras</h1>
+
+  <div *ngIf="productosCarrito.length > 0; else carritoVacio">
+
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let producto of productosCarrito">
+          <td>{{ producto.nombre }}</td>
+          <td>${{ producto.precio }}</td>
+          <td>{{ producto.cantidad }}</td>
+          <td>${{ producto.precio * producto.cantidad }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="text-end">Total: ${{ total }}</h3>
+
+    <div class="text-end mt-3">
+      <button class="btn btn-danger me-2" (click)="vaciarCarrito()">
+        Vaciar carrito
+      </button>
+
+      <a routerLink="/compra-exitosa" class="btn btn-success">
+        Finalizar compra
+      </a>
+    </div>
+
+  </div>
+
+  <ng-template #carritoVacio>
+    <div class="alert alert-warning text-center">
+      El carrito está vacío.
+    </div>
+  </ng-template>
+
+</div>

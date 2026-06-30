@@ -1,0 +1,124 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+
+    <div class="col-12 col-md-8 col-lg-6">
+
+      <div class="card shadow">
+        <div class="card-body">
+
+          <h2 class="text-center mb-4">Crear Cuenta</h2>
+
+          <form [formGroup]="registroForm" (ngSubmit)="registrar()">
+
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" formControlName="nombre">
+
+              <div class="text-danger mt-1" *ngIf="nombre?.invalid && nombre?.touched">
+                El nombre es obligatorio.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Apellido</label>
+              <input type="text" class="form-control" formControlName="apellido">
+
+              <div class="text-danger mt-1" *ngIf="apellido?.invalid && apellido?.touched">
+                El apellido es obligatorio.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Fecha de nacimiento</label>
+              <input type="date" class="form-control" formControlName="fechaNacimiento">
+
+              <div class="text-danger mt-1" *ngIf="fechaNacimiento?.hasError('required') && fechaNacimiento?.touched">
+                La fecha de nacimiento es obligatoria.
+              </div>
+
+              <div class="text-danger mt-1" *ngIf="fechaNacimiento?.hasError('edadMinima') && fechaNacimiento?.touched">
+                Debes tener al menos 13 años para registrarte.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Correo</label>
+              <input type="email" class="form-control" formControlName="correo">
+
+              <div class="text-danger mt-1" *ngIf="correo?.hasError('required') && correo?.touched">
+                El correo es obligatorio.
+              </div>
+
+              <div class="text-danger mt-1" *ngIf="correo?.hasError('email') && correo?.touched">
+                Ingresa un correo válido.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Contraseña</label>
+              <input type="password" class="form-control" formControlName="password">
+
+              <div class="text-danger mt-1" *ngIf="password?.hasError('required') && password?.touched">
+                La contraseña es obligatoria.
+              </div>
+
+              <div class="text-danger mt-1" *ngIf="password?.hasError('minlength') && password?.touched">
+                La contraseña debe tener mínimo 6 caracteres.
+              </div>
+
+              <div class="text-danger mt-1" *ngIf="password?.hasError('maxlength') && password?.touched">
+                La contraseña debe tener máximo 18 caracteres.
+              </div>
+
+              <div class="text-danger mt-1" *ngIf="password?.hasError('pattern') && password?.touched">
+                La contraseña debe contener al menos una mayúscula y un número.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Confirmar contraseña</label>
+              <input type="password" class="form-control" formControlName="confirmar">
+
+              <div class="text-danger mt-1" *ngIf="confirmar?.hasError('required') && confirmar?.touched">
+                Debes confirmar la contraseña.
+              </div>
+
+              <div class="text-danger mt-1" *ngIf="registroForm.hasError('passwordsNoCoinciden') && confirmar?.touched">
+                Las contraseñas no coinciden.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Dirección de despacho <span class="text-muted">(opcional)</span></label>
+              <input type="text" class="form-control" formControlName="direccion">
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary w-100">
+                Registrarse
+              </button>
+
+              <button type="button" class="btn btn-secondary w-100" (click)="limpiarFormulario()">
+                Limpiar
+              </button>
+            </div>
+
+            <div class="text-center mt-3">
+              <a routerLink="/login">Ya tengo cuenta</a>
+            </div>
+
+          </form>
+
+          <div class="alert alert-success mt-3" *ngIf="formularioEnviado && registroForm.valid">
+            Usuario registrado correctamente:
+            <strong>{{ registroForm.value.nombre }} {{ registroForm.value.apellido }}</strong>
+            - {{ registroForm.value.correo }}
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

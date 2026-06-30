@@ -1,0 +1,35 @@
+<section class="container mt-5">
+
+  <h1 class="text-center mb-4">Productos</h1>
+
+  <div class="row g-4">
+
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let producto of productos">
+
+      <div class="card h-100 shadow">
+
+        <img [src]="producto.imagen" class="card-img-top" [alt]="producto.nombre">
+
+        <div class="card-body">
+          <h5 class="card-title">{{ producto.nombre }}</h5>
+
+          <p class="card-text">
+            {{ producto.descripcion }}
+          </p>
+
+          <p class="fw-bold text-primary">
+            ${{ producto.precio | number:'1.0-0' }}
+          </p>
+
+          <a [routerLink]="['/detalle', producto.id]" class="btn btn-primary">
+            Ver detalle
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
