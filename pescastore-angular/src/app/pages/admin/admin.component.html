@@ -2,12 +2,78 @@
 
   <h1 class="text-center mb-4">Panel de Administración</h1>
 
+  <div class="card shadow mb-4">
+    <div class="card-body">
+
+      <h4 class="mb-3">
+        {{ editando ? 'Editar producto' : 'Agregar producto' }}
+      </h4>
+
+      <input
+        class="form-control mb-2"
+        type="text"
+        placeholder="Nombre"
+        [(ngModel)]="nuevoProducto.nombre">
+
+      <input
+        class="form-control mb-2"
+        type="text"
+        placeholder="Descripción"
+        [(ngModel)]="nuevoProducto.descripcion">
+
+      <input
+        class="form-control mb-2"
+        type="text"
+        placeholder="Categoría"
+        [(ngModel)]="nuevoProducto.categoria">
+
+      <input
+        class="form-control mb-2"
+        type="number"
+        placeholder="Precio"
+        [(ngModel)]="nuevoProducto.precio">
+
+      <input
+        class="form-control mb-2"
+        type="number"
+        placeholder="Stock"
+        [(ngModel)]="nuevoProducto.stock">
+
+      <input
+        class="form-control mb-3"
+        type="text"
+        placeholder="Ruta imagen"
+        [(ngModel)]="nuevoProducto.imagen">
+
+      <button
+        class="btn me-2"
+        [class.btn-success]="!editando"
+        [class.btn-primary]="editando"
+        (click)="guardarProducto()">
+
+        {{ editando ? 'Actualizar Producto' : 'Agregar Producto' }}
+
+      </button>
+
+      <button
+        *ngIf="editando"
+        class="btn btn-secondary"
+        (click)="cancelarEdicion()">
+
+        Cancelar
+
+      </button>
+
+    </div>
+  </div>
+
   <div class="card shadow">
     <div class="card-body">
 
       <h4 class="mb-3">Listado de productos</h4>
 
       <table class="table table-bordered table-striped">
+
         <thead class="table-dark">
           <tr>
             <th>ID</th>
@@ -19,22 +85,38 @@
         </thead>
 
         <tbody>
+
           <tr *ngFor="let producto of productos">
+
             <td>{{ producto.id }}</td>
             <td>{{ producto.nombre }}</td>
             <td>${{ producto.precio }}</td>
             <td>{{ producto.stock }}</td>
+
             <td>
-              <button class="btn btn-warning btn-sm me-2">
+
+              <button
+                class="btn btn-warning btn-sm me-2"
+                (click)="editarProducto(producto)">
+
                 Editar
+
               </button>
 
-              <button class="btn btn-danger btn-sm">
+              <button
+                class="btn btn-danger btn-sm"
+                (click)="eliminarProducto(producto.id)">
+
                 Eliminar
+
               </button>
+
             </td>
+
           </tr>
+
         </tbody>
+
       </table>
 
     </div>

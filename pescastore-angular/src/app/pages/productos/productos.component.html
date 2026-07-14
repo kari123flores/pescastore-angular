@@ -8,22 +8,37 @@
 
       <div class="card h-100 shadow">
 
-        <img [src]="producto.imagen" class="card-img-top" [alt]="producto.nombre">
+        <img
+          [src]="producto.imagen"
+          class="card-img-top"
+          [alt]="producto.nombre"
+        >
 
         <div class="card-body">
-          <h5 class="card-title">{{ producto.nombre }}</h5>
+
+          <h5 class="card-title">
+            {{ producto.nombre }}
+          </h5>
 
           <p class="card-text">
-            {{ producto.descripcion }}
+            Categoría: {{ producto.categoria }}
+          </p>
+
+          <p class="card-text">
+            Stock disponible: {{ producto.stock }}
           </p>
 
           <p class="fw-bold text-primary">
             ${{ producto.precio | number:'1.0-0' }}
           </p>
 
-          <a [routerLink]="['/detalle', producto.id]" class="btn btn-primary">
+          <a
+            [routerLink]="['/detalle', producto.id]"
+            class="btn btn-primary"
+          >
             Ver detalle
           </a>
+
         </div>
 
       </div>

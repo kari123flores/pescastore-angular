@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "nombre": "Caña Shimano FX",
+    "categoria": "Cañas",
+    "precio": 49990,
+    "stock": 12,
+    "imagen": "assets/img/cana-shimano.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Carrete Daiwa Crossfire",
+    "categoria": "Carretes",
+    "precio": 65990,
+    "stock": 8,
+    "imagen": "assets/img/carrete-daiwa.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "Señuelo Rapala",
+    "categoria": "Señuelos",
+    "precio": 8990,
+    "stock": 30,
+    "imagen": "assets/img/rapala.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "Línea Trenzada PowerPro",
+    "categoria": "Líneas",
+    "precio": 15990,
+    "stock": 20,
+    "imagen": "assets/img/powerpro.jpg"
+  }
+]

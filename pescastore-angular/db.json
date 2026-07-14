@@ -1,0 +1,50 @@
+{
+  "productos": [
+    {
+      "nombre": "Caña de Pescar",
+      "descripcion": "Caña resistente ideal para pesca en ríos y lagos.",
+      "categoria": "Cañas",
+      "stock": 15,
+      "precio": 25990,
+      "imagen": "assets/img/cana-shimano.jpg",
+      "id": "1"
+    },
+    {
+      "nombre": "Carrete Profesional",
+      "descripcion": "Carrete liviano y de alta resistencia.",
+      "categoria": "Carretes",
+      "stock": 10,
+      "precio": 18990,
+      "imagen": "assets/img/carrete-daiwa.jpg",
+      "id": "2"
+    },
+    {
+      "id": "3",
+      "nombre": "Señuelo Artificial",
+      "descripcion": "Ideal para pesca deportiva.",
+      "categoria": "Señuelos",
+      "stock": 30,
+      "precio": 7990,
+      "imagen": "assets/img/rapala.jpg"
+    },
+    {
+      "id": "4",
+      "nombre": "Línea de Pesca",
+      "descripcion": "Línea resistente para pesca deportiva.",
+      "categoria": "Accesorios",
+      "stock": 20,
+      "precio": 12990,
+      "imagen": "assets/img/powerpro.jpg"
+    },
+    {
+      "nombre": "Caña Shimano FX",
+      "descripcion": "Caña ideal para pesca deportiva en el río",
+      "categoria": "Cañas",
+      "stock": 20,
+      "precio": 45990,
+      "imagen": "",
+      "id": "5"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { CarritoService } from '../../services/carrito.service';
 
 @Component({
   selector: 'app-carrito',
@@ -9,28 +10,25 @@ import { RouterLink } from '@angular/router';
   templateUrl: './carrito.component.html',
   styleUrl: './carrito.component.css'
 })
-export class CarritoComponent {
+export class CarritoComponent implements OnInit {
 
-  productosCarrito = [
-    {
-      nombre: 'Caña de Pescar',
-      precio: 25990,
-      cantidad: 1
-    },
-    {
-      nombre: 'Set de Señuelos',
-      precio: 9990,
-      cantidad: 2
-    }
-  ];
+  productosCarrito: any[] = [];
+
+  constructor(private carritoService: CarritoService) {}
+
+  ngOnInit(): void {
+    this.productosCarrito = this.carritoService.obtenerCarrito();
+  }
 
   get total() {
     return this.productosCarrito.reduce(
-      (suma, producto) => suma + producto.precio * producto.cantidad, 0
+      (suma, producto) => suma + producto.precio * (producto.cantidad || 1),
+      0
     );
   }
 
   vaciarCarrito() {
+    this.carritoService.vaciarCarrito();
     this.productosCarrito = [];
   }
 
